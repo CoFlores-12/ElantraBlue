@@ -30,12 +30,13 @@ jobs:
           sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run: unzip ElantraBlueLauncher-project-corregido.zip -d source
+        run: unzip ElantraAmbientControl-project.zip -d source
 
       - name: Compile APK
-        run: gradle -p source/ElantraBlueLauncher assembleDebug
+        run: gradle -p source/ElantraAmbientControl assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ElantraBlue-APK
-          path: source/ElantraBlueLauncher/app/build/outputs/apk/debug/app-debug.apk
+          name: ElantraAmbientControl-APK
+          path: source/ElantraAmbientControl/app/build/outputs/apk/debug/app-debug.apk
+          
