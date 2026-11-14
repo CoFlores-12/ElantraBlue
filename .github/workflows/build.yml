@@ -30,7 +30,7 @@ jobs:
           sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run: unzip ElantraAmbientControl-project-corregido.zip -d source
+        run: unzip ElantraAmbientControl.zip -d source
 
       - name: Compile APK
         run: gradle -p source/ElantraAmbientControl assembleDebug
