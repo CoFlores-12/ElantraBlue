@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Elantra - Control BLE</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#060709">
+<!-- Soporte para iOS (Apple) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <!-- Pickr CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css"/>
 <!-- Pickr JS -->
@@ -671,6 +676,19 @@ pickr.on('save', () => {
                 }
             });
         });
+
+        // --- REGISTRO DE LA PWA (SERVICE WORKER) ---
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+            .then(registration => {
+                console.log('PWA Lista y funcionando offline. Scope:', registration.scope);
+            })
+            .catch(error => {
+                console.log('Error al registrar PWA:', error);
+            });
+    });
+}
     </script>
 </body>
 </html>
